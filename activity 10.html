@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Clock and Today's Date</title>
+</head>
+<body>
+
+    <h1>Digital Clock</h1>
+
+    <!-- Clock display -->
+    <h2 id="clock">00:00:00</h2>
+
+    <!-- Date display -->
+    <h3 id="today">Today: </h3>
+
+    <script>
+        function updateClockAndDate() {
+            // create Date object
+            var now = new Date();
+
+            // get hours, minutes, seconds
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var seconds = now.getSeconds();
+
+            // add leading zero if needed
+            if (hours   < 10) hours   = "0" + hours;
+            if (minutes < 10) minutes = "0" + minutes;
+            if (seconds < 10) seconds = "0" + seconds;
+
+            // set time text
+            var timeString = hours + ":" + minutes + ":" + seconds;
+            document.getElementById("clock").innerHTML = timeString;
+
+            // get date parts
+            var day   = now.getDate();
+            var month = now.getMonth() + 1; // months are 0-11
+            var year  = now.getFullYear();
+
+            // add leading zero to day and month
+            if (day   < 10) day   = "0" + day;
+            if (month < 10) month = "0" + month;
+
+            var dateString = day + "-" + month + "-" + year;
+
+            // show date
+            document.getElementById("today").innerHTML =
+                "Today: " + dateString;
+        }
+
+        // call once at start
+        updateClockAndDate();
+
+        // update every 1 second
+        setInterval(updateClockAndDate, 1000);
+    </script>
+
+</body>
+</html>
